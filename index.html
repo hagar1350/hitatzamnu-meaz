@@ -25,7 +25,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #say{position:absolute;inset:84px 16px auto;background:#fffdf4;color:#241a2a;border-radius:14px;padding:12px 16px;font:700 20px/1.3 Assistant,Arial,sans-serif;text-align:center;box-shadow:0 5px 0 #0003}
 #say:not([data-n=""])::before{content:attr(data-n);display:block;font-size:14px;color:#9a3324}
 #shout{position:absolute;inset:auto 4px 3%;white-space:nowrap;text-align:center;font:700 min(66px,12.5vw)/1 Karantina,"Arial Black",Arial,sans-serif;color:var(--gold);text-shadow:0 5px 0 #8c1a12,0 0 26px #000c;pointer-events:none;opacity:0}
-#shout.on{opacity:1;transform:rotate(-3deg);animation:sh .45s .55s both}:lang(en) #shout{font-size:min(56px,9vw)}
+#shout.on{opacity:1;transform:rotate(-3deg);animation:sh .45s .55s both}:lang(en) #shout{font-size:min(56px,9.4vw)}
 @keyframes sh{0%{opacity:0;transform:scale(.2) rotate(12deg)}65%{opacity:1;transform:scale(1.15) rotate(-6deg)}100%{transform:rotate(-3deg)}}
 #panel{padding:14px 16px 18px;display:grid;gap:12px;background:#7c1f1b;box-shadow:inset 0 5px 0 #ffc53d}
 #meter{direction:ltr;position:relative;height:58px;border-radius:12px;background:#fff6e3;color:#241a2a;overflow:hidden}
@@ -60,7 +60,7 @@ const $=i=>document.getElementById(i),cv=$('c'),TAU=Math.PI*2,calm=matchMedia('(
 const rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0];
 const ORDER=[0,1,9,2,3,4,10,5,11,12,6,13,14,15,16,7],LEN=ORDER.length;let Q=-1,g=cv.getContext('2d');const ctxSwap=c=>{const p=g;g=c;return p};
 let lang=0,W=390,H=440,U=1,G=400,time=0,R=-1,phase='menu',pin=0,dir=1,zone=[60,85],power=1,shown=1,left=100,res=0,rt=0,shake=0,bits=[],wait=0,log=[],good=false;
-const t=p=>p[lang],SL=['התעצמנו מאז!','Stronger ever since!'];
+const t=p=>p[lang],SL=['התעצמנו מאז!','WE HAVE GROWN!'];
 /* setup, bullseye, miss, line for his CV; each [Hebrew, English] */
 const D=[
 [['בגן יש אלף עצים. רק על אחד כתוב: לא לגעת.','A thousand trees in the garden. Only one says: do not touch.'],['הוא אכל את כל העץ. גם את השלט.','He ate the whole tree. And the sign.'],['התפוח נתקע לו באף. הוא אומר שזה בכוונה.','The apple got stuck on his nose. He says it’s on purpose.'],['ניסיון בעבודה עם עצים','Experience working with trees']],
@@ -127,7 +127,7 @@ const ro=new ResizeObserver(size);ro.observe(cv);
 /* scenery */
 const SK=[['#1f9aa6','#ffe3a1','#57b04a','#3d9183'],['#1f9aa6','#ffe3a1','#57b04a','#3d9183'],['#2c86b0','#ffd99a','#8fae45','#5d8f63'],['#c9472f','#ffcf6b','#a8913f','#8f3130'],['#b8382f','#ffb95e','#a8913f','#7b2a30'],['#e08a3a','#ffe2a0','#e0b35c','#c98d42'],['#6a3454','#f07a45','#7a6050','#4f2c49'],['#3f2447','#c9552f','#5d4a4c','#34203b'],['#07040b','#120a1c','#17101e','#0d0814'],['#2288ad','#ffe3a1','#d9b765','#3d9183'],['#b8443a','#ffd08a','#8f9a45','#7b3a3a'],['#c25a3a','#ffd79a','#c9a05a','#9a4a38'],['#8f3a4a','#ffb066','#8a7a48','#6a2f3a'],['#3d6f8f','#f2c79a','#9a6b4a','#54607a'],['#8a4a5a','#ffbf7a','#6f5a5c','#5a3448'],['#3a4a78','#f59a6a','#55505e','#3a3558'],['#07060f','#1a1838','#a9a4b5','#6f6a80']];
 function text(s,x,y,px,c){g.font=`700 ${px}px Assistant,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.direction=lang?'ltr':'rtl';g.fillStyle=c;g.fillText(s,x,y)}
-function sign(x,s,h=46){line('#5b3420',5,`M${x} 0V${-h}`);shape('#fff6e3',`M${x-36} ${-h-28}h72v28h-72Z`);line('#5b3420',2.5,`M${x-36} ${-h-28}h72v28h-72Z`);text(s,x,-h-13,15,'#241a2a')}
+function sign(x,s,h=46){line('#5b3420',5,`M${x} 0V${-h}`);shape('#fff6e3',`M${x-36} ${-h-28}h72v28h-72Z`);line('#5b3420',2.5,`M${x-36} ${-h-28}h72v28h-72Z`);text(s,x,-h-13,lang?11:15,'#241a2a')}
 function tree(eaten){shape('#7a452b','M46 0L51-70 34-92 40-97 58-80V-104H68V-78L86-98 92-93 74-66 80 0Z');if(eaten){[[38,-95],[63,-104],[89,-96]].forEach(q=>ell(q[0],q[1],6,4,'#f0cf9c'));return}[[34,-112,32],[92,-110,32],[63,-138,38]].forEach(q=>ell(q[0],q[1],q[2],q[2]*.82,'#2b8a48'));[[28,-120,20],[86,-120,20],[57,-150,24]].forEach(q=>ell(q[0],q[1],q[2],q[2]*.62,'#5fc062'));[[26,-104],[98,-108],[66,-122],[52,-150]].forEach(q=>ell(q[0],q[1],6.500,6.500,'#ea3b23'))}
 function wheel(x,y,r,a){g.save();g.translate(x,y);g.rotate(a);ell(0,0,r,r,'#77707f');ell(0,0,r*.86,r*.86,'#a59eae');line('#77707f',r*.12,`M${-r*.8} 0H${r*.8}M0 ${-r*.8}V${r*.8}`);ell(0,0,r*.2,r*.2,'#4d4655');g.restore()}
 function bricks(x,w,h){g.save();g.beginPath();g.rect(x,-h,w,h);g.clip();g.fillStyle='#b5533c';g.fillRect(x,-h,w,h);g.fillStyle='#8a3828';for(let y=0;y<h;y+=15){g.fillRect(x,-y-2,w,2.5);for(let i=0;i<w+30;i+=30)g.fillRect(x+i-(y/15%2?15:0),-y-15,2.5,15)}g.restore()}
